@@ -2,6 +2,7 @@
 import os, re, shutil
 from io import BytesIO
 
+from google.api_core.exceptions import ResourceExhausted
 import streamlit as st
 import google.generativeai as genai
 import data_loader, vector_store
@@ -143,13 +144,33 @@ if query := st.chat_input("Nhập câu hỏi..."):
             docs = vs.similarity_search(query, k=3)
             context_texts.extend([d.page_content for d in docs] if docs else [f["text"]])
 
-        prompt = f"Ngữ cảnh:\n{'\n'.join(context_texts)}\n\nCâu hỏi: {query}\nTrả lời dựa trên ngữ cảnh trên."
-        response = model.generate_content(prompt)
+    prompt = f"Ngữ cảnh:\n{'\n'.join(context_texts)}\n\nCâu hỏi: {query}\nTrả lời dựa trên ngữ cảnh trên."
 
-        typing_placeholder.empty()
-        st.markdown(response.text)
-        st.session_state.history.append({"role":"assistant","content":response.text})
-        st.session_state.last_answer = response.text
+    try:
+        response = model.generate_content(prompt)
+        answer = response.text
+
+    except ResourceExhausted:
+        answer = (
+            "Gemini API đã hết hạn mức sử dụng miễn phí. "
+            "Vui lòng thử lại sau khi quota được cấp lại."
+        )
+
+    except Exception as e:
+        answer = f"Đã xảy ra lỗi khi gọi Gemini: {e}"
+
+    # Hiển thị câu trả lời
+    typing_placeholder.empty()
+    st.markdown(answer)
+
+    # Lưu lịch sử hội thoại
+    st.session_state.history.append({
+        "role": "assistant",
+        "content": answer
+    })
+
+    # Lưu câu trả lời gần nhất
+    st.session_state.last_answer = answer
 
 # ---------------- Export ----------------
 if "last_answer" in st.session_state and st.session_state.last_answer:
