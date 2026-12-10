@@ -29,7 +29,7 @@
 **Chat với Tài Liệu – AI Assistant** là ứng dụng web cho phép bạn **upload tài liệu** (PDF, Word, Excel, Hình ảnh OCR, …) và **trò chuyện trực tiếp với nội dung bên trong**.  
 Không cần đọc thủ công hàng trăm trang, chỉ cần hỏi – AI sẽ trả lời dựa trên dữ liệu bạn đã cung cấp.  
 
-👉 [Dùng thử trực tiếp tại đây](https://duancuoikhoa-2r8svfuhpaegzj7dxlbegd.streamlit.app)
+👉 [Dùng thử trực tiếp tại đây](https://smartdoc-assistant.streamlit.app)
 
 ---
 
