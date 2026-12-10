@@ -1,8 +1,8 @@
 # ---------------- Imports ----------------
 import os
-from langchain.text_splitter import RecursiveCharacterTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
-from langchain.embeddings import SentenceTransformerEmbeddings
+from langchain_huggingface import HuggingFaceEmbeddings
 from config import FAISS_DIR, CHUNK_SIZE, CHUNK_OVERLAP
 
 # ---------------- Text Processing ----------------
@@ -23,7 +23,7 @@ def get_embeddings():
     Tạo embeddings bằng SentenceTransformer.
     Ép chạy trên CPU để tránh lỗi metadata tensor.
     """
-    return SentenceTransformerEmbeddings(
+    return HuggingFaceEmbeddings(
         model_name="all-MiniLM-L6-v2",
         model_kwargs={"device": "cpu"}
     )
@@ -38,7 +38,7 @@ def save_vector_store(chunks, save_path: str = None):
     vectorstore = FAISS.from_texts(chunks, embedding=embeddings)
 
     save_path = save_path or FAISS_DIR
-    os.makedirs(save_path, exist_ok=True)
+    os.makedirs(save_path, exist_osk=True)
     vectorstore.save_local(save_path)
 
     return save_path

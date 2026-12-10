@@ -23,7 +23,7 @@ model = genai.GenerativeModel(CHAT_MODEL)
 
 # ---------------- Config page & temp ----------------
 st.set_page_config(page_title="Chat với tài liệu", layout="wide")
-TEMP_DIR = "temp_uploads"
+TEMP_DIR = "temp_uplpython -m pip install -U google-genaioads"
 os.makedirs(TEMP_DIR, exist_ok=True)
 
 # ---------------- Session state ----------------

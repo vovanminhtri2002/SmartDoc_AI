@@ -13,9 +13,9 @@ if not GEMINI_API_KEY:
 genai.configure(api_key=GEMINI_API_KEY)
 
 # ---------------- Model Settings ----------------
-CHAT_MODEL = "models/gemini-1.5-flash"       # QA chain
-VISION_MODEL = "models/gemini-1.5-flash"
-EMBEDDING_MODEL = "models/embedding-001"
+CHAT_MODEL = "gemini-3.8-flash"
+VISION_MODEL = "gemini-3.8-flash"
+EMBEDDING_MODEL = "gemini-embedding-001"
 
 # ---------------- Text Processing ----------------
 CHUNK_SIZE = 2000
