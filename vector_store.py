@@ -38,7 +38,7 @@ def save_vector_store(chunks, save_path: str = None):
     vectorstore = FAISS.from_texts(chunks, embedding=embeddings)
 
     save_path = save_path or FAISS_DIR
-    os.makedirs(save_path, exist_osk=True)
+    os.makedirs(save_path, exist_ok=True)
     vectorstore.save_local(save_path)
 
     return save_path
